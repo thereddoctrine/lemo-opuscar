@@ -6,7 +6,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "[ \"$CLAUDE_CODE_REMOTE\" = true ] && sh \"$CLAUDE_PROJECT_DIR/plugin/skills/lemo-opuscar/scripts/setup.sh\" deps >&2 || true",
+            "command": "[ \"$CLAUDE_CODE_REMOTE\" = true ] || exit 0; sh \"$CLAUDE_PROJECT_DIR/tools/ensure-ffmpeg.sh\" >&2; export PATH=\"$HOME/.cache/lemo-ffmpeg/bin:$PATH\"; sh \"$CLAUDE_PROJECT_DIR/plugin/skills/lemo-opuscar/scripts/setup.sh\" deps >&2 || true",
             "timeout": 600
           }
         ]
